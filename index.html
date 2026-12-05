@@ -276,6 +276,8 @@
   /* scroll animations (2026-12-06): marker / timeline / cue / to-top / scrollspy / stagger */
   .marker{background-image:linear-gradient(var(--accent-soft),var(--accent-soft));background-repeat:no-repeat;background-size:0% 92%;background-position:0 64%;padding:0 .06em;transition:background-size .9s ease .15s}
   .marker.on{background-size:100% 92%}
+  .band .marker{background-image:linear-gradient(#f6ddd2,#f6ddd2);transition:background-size .9s ease .15s,color .3s ease .4s}
+  .band .marker.on{color:#1f2a3a}
   .timeline{--tlp:0%}
   .timeline::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:var(--tlp);background:var(--accent);transition:height .2s linear}
   .timeline li::before{background:var(--line);transition:background .3s ease,box-shadow .3s ease}
