@@ -158,7 +158,7 @@
   .about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,80px)}
   .about .sec-head{margin-bottom:0}
   .about p+p{margin-top:16px}
-  .timeline{margin-top:28px;border-left:2px solid var(--line);padding-left:22px;display:grid;gap:18px}
+  .timeline{position:relative;margin-top:28px;border-left:2px solid var(--line);padding-left:22px;display:grid;gap:18px}
   .timeline li{position:relative;font-size:15px}
   .timeline li::before{content:"";position:absolute;left:-28px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
   .timeline b{display:block;color:var(--ink);font-weight:700}
@@ -272,6 +272,28 @@
   html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
   html.js .reveal.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* scroll animations (2026-12-06): marker / timeline / cue / to-top / scrollspy / stagger */
+  .marker{background-image:linear-gradient(var(--accent-soft),var(--accent-soft));background-repeat:no-repeat;background-size:0% 92%;background-position:0 64%;padding:0 .06em;transition:background-size .9s ease .15s}
+  .marker.on{background-size:100% 92%}
+  .timeline{--tlp:0%}
+  .timeline::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:var(--tlp);background:var(--accent);transition:height .2s linear}
+  .timeline li::before{background:var(--line);transition:background .3s ease,box-shadow .3s ease}
+  .timeline li.lit::before{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(244,241,234,.75);font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+  .scroll-cue i{display:block;width:9px;height:9px;border-right:1.5px solid rgba(244,241,234,.75);border-bottom:1.5px solid rgba(244,241,234,.75);transform:rotate(45deg);animation:cueBob 2.4s ease-in-out infinite}
+  @keyframes cueBob{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.55}50%{transform:rotate(45deg) translate(3px,3px);opacity:1}}
+  @media(max-width:1100px){.scroll-cue{display:none}}
+  #toTop{position:fixed;right:18px;bottom:18px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:17px;line-height:1;cursor:pointer;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+  #toTop.show{opacity:1;visibility:visible;transform:none}
+  #toTop:hover{border-color:var(--accent);color:var(--accent)}
+  .nav ul a.active{color:var(--accent);font-weight:700}
+  html.js .needs .need:nth-child(2),html.js .grid .card:nth-child(2),html.js .svc .card:nth-child(2),html.js .tgrid .tcard:nth-child(2){transition-delay:.06s}
+  html.js .needs .need:nth-child(3),html.js .grid .card:nth-child(3),html.js .svc .card:nth-child(3),html.js .tgrid .tcard:nth-child(3){transition-delay:.12s}
+  html.js .needs .need:nth-child(4),html.js .grid .card:nth-child(4){transition-delay:.18s}
+  html.js .needs .need:nth-child(5){transition-delay:.24s}
+  html.js .needs .need:nth-child(6){transition-delay:.3s}
+  @media(prefers-reduced-motion:reduce){.marker{transition:none;background-size:100% 92%}.timeline::after{transition:none}.scroll-cue i{animation:none}#toTop{transition:none}}
 </style>
 </head>
 <body>
@@ -335,11 +357,12 @@
       </div>
     </aside>
   </div>
+  <a class="scroll-cue" href="#needs" aria-label="下へスクロール">scroll<i></i></a>
 </section>
 
 <div class="band">
   <div class="wrap">
-    <blockquote>来年の評価面談で、上司が先にあなたの名前を出す。そのために今年やることを、採点する側の視点で決めます。</blockquote>
+    <blockquote>来年の評価面談で、<span class="marker">上司が先にあなたの名前を出す</span>。そのために今年やることを、採点する側の視点で決めます。</blockquote>
     <p>転職エージェントは「辞める」前提でしか動けません。ここでは「辞めずに勝つ」も「売れる形で出る」も、両方を同じ机に置いて決めます。何が起きていて、なぜそうなるのかは無料で全部出します。あなたの場合はどう動くか、その手順と型だけが有料です。</p>
   </div>
 </div>
@@ -395,7 +418,7 @@
     <div class="reveal">
       <p>新卒で入った会社は6週間で倒産しました。2社目は2年半で倒産。3社目は朝9時から終電までが常態で、年収は450万円以下。その後インド系SIerで週60〜70時間働く8年半を経て、LinkedIn経由の声がけをきっかけに米系テック企業へ移りました。</p>
       <p>入社から13年で5回昇進し、シンガポールに約8年駐在。今は複数の国にまたがるチームを率い、部下・上司・関連部門・顧客の8割が海外の人です。</p>
-      <p><strong>採用面接では候補者を評価し、年次評価では部下の昇進を推す側</strong>に座っています。</p>
+      <p><strong class="marker">採用面接では候補者を評価し、年次評価では部下の昇進を推す側</strong>に座っています。</p>
       <p>キャリアの成果は、評価のされ方を設計し、それを支える心身のコンディションを作り、日々の小さな決断を複利で積むことで出る。これが、評価する側とされる側の両方を経験して辿り着いた結論です。</p>
       <ul class="timeline">
         <li><b>倒産2社・ブラック1社</b><span>キャリアの最初の7年。「頑張れば報われる」が通じない場所を知る</span></li>
@@ -695,6 +718,8 @@
   </div>
 </footer>
 
+<button id="toTop" type="button" aria-label="トップへ戻る">↑</button>
+
 <script>
   document.documentElement.classList.add('js');
   const nav=document.querySelector('.nav'),menuBtn=document.querySelector('.menu-btn');
@@ -706,6 +731,23 @@
   document.getElementById('y').textContent=new Date().getFullYear();
   const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // marker highlight when a key line enters view
+  const mio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');mio.unobserve(e.target)}})},{threshold:.4});
+  document.querySelectorAll('.marker').forEach(el=>mio.observe(el));
+  // growing timeline in Profile
+  const tl=document.querySelector('.timeline');
+  if(tl){
+    const items=[...tl.querySelectorAll('li')];
+    const upd=()=>{const r=tl.getBoundingClientRect();const total=r.height||1;const p=Math.min(1,Math.max(0,(window.innerHeight*.78-r.top)/total));tl.style.setProperty('--tlp',(p*100)+'%');items.forEach(li=>li.classList.toggle('lit',li.offsetTop<=p*total+6))};
+    let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{upd();tick=false})}},{passive:true});upd();
+  }
+  // back-to-top
+  const toTop=document.getElementById('toTop');
+  if(toTop){addEventListener('scroll',()=>{toTop.classList.toggle('show',scrollY>600)},{passive:true});toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}))}
+  // scrollspy: highlight the nav link of the section in view
+  const spy=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.nav ul a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('main section[id]').forEach(sec=>spy.observe(sec));
 
   // ---- Forms: Cloudflare Worker (Turnstile + Resend) with FormSubmit fallback ----
   const FORMSUBMIT='https://formsubmit.co/ajax/capocerebro@gmail.com';
