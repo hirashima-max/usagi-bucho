@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>うさぎ部長｜外資の年収と評価の仕組み</title>
-<meta name="description" content="外資の年収は、才能より先に業種とロールと担当地域で決まります。インド系SIerから米系テック企業へ13年、シンガポール駐在を経て現在APACのグループマネージャー。オファーを出す側から見た年収と評価の仕組みをもとに、ミドルキャリアのキャリア戦略を支援します。">
-<meta property="og:title" content="うさぎ部長｜外資の年収と評価の仕組み">
+<title>うさぎ部長｜頑張っているのに評価されない理由は、評価会議の中にある</title>
+<meta name="description" content="頑張っているのに、評価されない。その理由は、評価会議の中にあります。来年の評価面談で、上司が先にあなたの名前を出す。評価する側の席に座る現役マネージャーが、そのための一手を一緒に決めます。">
+<meta property="og:title" content="うさぎ部長｜頑張っているのに評価されない理由は、評価会議の中にある">
 <meta property="og:description" content="オファーを出す側から見た、年収と評価の仕組み。外資13年・昇進5回の一次証言をもとにしたキャリア戦略。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://usagibucho.com/">
 <meta property="og:url" content="https://usagibucho.com/">
 <meta property="og:image" content="https://usagibucho.com/avatar.webp">
-<meta name="theme-color" content="#1f2a3a">
+<meta name="theme-color" content="#fdf8ef">
 <link rel="icon" type="image/webp" href="avatar.webp">
 <script>
   // ---- Form backend settings (see worker/README.md) ----
@@ -34,16 +34,16 @@
   ul{list-style:none}
 
   :root{
-    --bg:#f7f4ee;
-    --bg-2:#efeae0;
-    --surface:#fffdf9;
-    --ink:#1f2a3a;
-    --ink-2:#4a5567;
-    --muted:#8a92a0;
-    --line:#dcd5c8;
-    --accent:#b5543c;
+    --bg:#fdf8ef;
+    --bg-2:#eef3f8;
+    --surface:#ffffff;
+    --ink:#173a5e;
+    --ink-2:#3d5570;
+    --muted:#54687f;
+    --line:#d9e2ec;
+    --accent:#a8480f;
     --accent-ink:#ffffff;
-    --accent-soft:#f3e2db;
+    --accent-soft:#fbe7d7;
     --shadow:0 1px 2px rgba(31,42,58,.05),0 12px 32px -16px rgba(31,42,58,.18);
     --serif:"Shippori Mincho","Noto Serif JP","Hiragino Mincho ProN",serif;
     --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",-apple-system,sans-serif;
@@ -51,18 +51,7 @@
     --max:1080px;
     --gutter:clamp(16px,4vw,40px);
   }
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]){
-      --bg:#15191f;--bg-2:#1b2027;--surface:#1e242c;--ink:#ecebe6;--ink-2:#b6bcc6;--muted:#7d8591;
-      --line:#2d343e;--accent:#d9775e;--accent-ink:#15191f;--accent-soft:#3a2a25;
-      --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -16px rgba(0,0,0,.6);
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#15191f;--bg-2:#1b2027;--surface:#1e242c;--ink:#ecebe6;--ink-2:#b6bcc6;--muted:#7d8591;
-    --line:#2d343e;--accent:#d9775e;--accent-ink:#15191f;--accent-soft:#3a2a25;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -16px rgba(0,0,0,.6);
-  }
+
 
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.9;letter-spacing:.01em;font-feature-settings:"palt"}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
@@ -108,27 +97,27 @@
   .btn svg{width:16px;height:16px}
 
   /* hero */
-  .hero{padding:clamp(88px,12vw,160px) 0 clamp(64px,9vw,112px);position:relative;overflow:hidden;color:#f4f1ea;isolation:isolate}
-  .hero-bg{position:absolute;inset:0;z-index:-1;background:#1f2a3a}
+  .hero{padding:clamp(88px,12vw,160px) 0 clamp(64px,9vw,112px);position:relative;overflow:hidden;color:var(--ink);isolation:isolate}
+  .hero-bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#dcebf7 0%,#fdf3e0 55%,#fbe3cf 100%)}
   .hero-bg .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:heroFade 18s infinite;transform:scale(1.04)}
   .hero-bg .slide:nth-child(2){animation-delay:6s}
   .hero-bg .slide:nth-child(3){animation-delay:12s}
-  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,27,38,.92) 0%,rgba(20,27,38,.78) 45%,rgba(20,27,38,.5) 100%)}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(253,248,239,.94) 0%,rgba(253,243,224,.88) 45%,rgba(251,227,207,.78) 100%)}
   @keyframes heroFade{0%{opacity:0}6%{opacity:1}33%{opacity:1}40%{opacity:0}100%{opacity:0}}
   @media(prefers-reduced-motion:reduce){.hero-bg .slide{animation:none;transform:none}.hero-bg .slide:first-child{opacity:1}}
   .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:center;position:relative}
   @media(max-width:1100px){.hero .wrap{grid-template-columns:1fr;max-width:720px}}
-  .hero .eyebrow{color:#e0957d}
-  .hero h1{font-size:clamp(28px,3.6vw,52px);font-weight:600;line-height:1.4;color:#fbf9f4;text-shadow:0 2px 24px rgba(0,0,0,.35);text-wrap:balance}
+  .hero .eyebrow{color:var(--accent)}
+  .hero h1{font-size:clamp(28px,3.6vw,52px);font-weight:600;line-height:1.4;color:var(--ink);text-wrap:balance}
   @media(max-width:1100px){.hero h1{font-size:clamp(28px,5.6vw,44px)}}
-  .hero h1 em{font-style:normal;color:#e0957d}
+  .hero h1 em{font-style:normal;color:var(--accent)}
   .hero h1 span{display:inline-block;max-width:100%}
   h1,h2,h3,blockquote{font-feature-settings:normal;text-indent:0}
-  .hero .lead{margin-top:24px;color:rgba(244,241,234,.86)}
+  .hero .lead{margin-top:24px;color:var(--ink-2)}
   .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-  .hero .btn.ghost{border-color:#f4f1ea;color:#f4f1ea}
-  .hero .btn.ghost:hover{background:#f4f1ea;color:#1f2a3a}
-  .hero-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5)}
+  .hero .btn.ghost{border-color:var(--ink);color:var(--ink)}
+  .hero .btn.ghost:hover{background:var(--ink);color:var(--bg)}
+  .hero-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
   .hero-card .who{display:flex;align-items:center;gap:14px;margin-bottom:18px}
   .avatar{width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:top;flex:none;border:2px solid var(--line)}
   .who strong{display:block;font-family:var(--serif);font-size:18px}
@@ -140,10 +129,10 @@
   .fact small{font-size:12px;color:var(--muted)}
 
   /* quote band */
-  .band{background:var(--ink);color:var(--bg);padding:clamp(48px,6vw,72px) 0}
+  .band{background:linear-gradient(180deg,#eef3f8,#fbe3cf);color:var(--ink);padding:clamp(48px,6vw,72px) 0}
   .band .wrap{display:grid;grid-template-columns:1fr;gap:12px}
   .band blockquote{font-family:var(--serif);font-size:clamp(20px,2.6vw,28px);line-height:1.7;max-width:30em}
-  .band p{color:color-mix(in srgb,var(--bg) 70%,transparent);font-size:14px;max-width:42em}
+  .band p{color:var(--ink-2);font-size:14px;max-width:42em}
 
   /* needs */
   .needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
@@ -221,22 +210,22 @@
   .ch span{font-size:13px;color:var(--muted)}
 
   /* contact */
-  .contact{background:var(--ink);color:var(--bg)}
+  .contact{background:linear-gradient(180deg,#fbe3cf,#fdf3e0);color:var(--ink)}
   .contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,80px);align-items:center}
-  .contact h2{color:var(--bg)}
-  .contact p{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+  .contact h2{color:var(--ink)}
+  .contact p{color:var(--ink-2)}
   .contact .eyebrow{color:var(--accent)}
-  .contact .btn{border-color:var(--bg);color:var(--bg)}
+  .contact .btn{border-color:var(--ink);color:var(--ink)}
   .contact .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  .contact .btn.ghost:hover{background:var(--bg);color:var(--ink)}
+  .contact .btn.ghost:hover{background:var(--ink);color:var(--bg)}
   .contact .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
   .contact ol{display:grid;gap:14px;counter-reset:s}
-  .contact ol li{display:flex;gap:14px;align-items:flex-start;font-size:14.5px;color:color-mix(in srgb,var(--bg) 85%,transparent)}
+  .contact ol li{display:flex;gap:14px;align-items:flex-start;font-size:14.5px;color:var(--ink-2)}
   .contact ol li::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-family:var(--serif);font-size:13px;flex:none}
   @media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
 
-  .contact .privacy{margin-top:22px;font-size:13.5px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:12px;color:color-mix(in srgb,var(--bg) 85%,transparent)}
-  .contact .privacy strong{color:var(--bg)}
+  .contact .privacy{margin-top:22px;font-size:13.5px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink-2)}
+  .contact .privacy strong{color:var(--ink)}
   .contact .alt-contact{margin-top:18px;font-size:14px}
   .contact .alt-contact a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
   .cform{background:var(--surface);color:var(--ink);border-radius:20px;padding:28px;display:grid;gap:16px;box-shadow:var(--shadow)}
@@ -277,13 +266,13 @@
   .marker{background-image:linear-gradient(var(--accent-soft),var(--accent-soft));background-repeat:no-repeat;background-size:0% 92%;background-position:0 64%;padding:0 .06em;transition:background-size .9s ease .15s}
   .marker.on{background-size:100% 92%}
   .band .marker{background-image:linear-gradient(#f6ddd2,#f6ddd2);transition:background-size .9s ease .15s,color .3s ease .4s}
-  .band .marker.on{color:#1f2a3a}
+  .band .marker.on{color:var(--ink)}
   .timeline{--tlp:0%}
   .timeline::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:var(--tlp);background:var(--accent);transition:height .2s linear}
   .timeline li::before{background:var(--line);transition:background .3s ease,box-shadow .3s ease}
   .timeline li.lit::before{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-  .scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(244,241,234,.75);font-size:10px;letter-spacing:.28em;text-transform:uppercase}
-  .scroll-cue i{display:block;width:9px;height:9px;border-right:1.5px solid rgba(244,241,234,.75);border-bottom:1.5px solid rgba(244,241,234,.75);transform:rotate(45deg);animation:cueBob 2.4s ease-in-out infinite}
+  .scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink-2);font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+  .scroll-cue i{display:block;width:9px;height:9px;border-right:1.5px solid var(--ink-2);border-bottom:1.5px solid var(--ink-2);transform:rotate(45deg);animation:cueBob 2.4s ease-in-out infinite}
   @keyframes cueBob{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.55}50%{transform:rotate(45deg) translate(3px,3px);opacity:1}}
   @media(max-width:1100px){.scroll-cue{display:none}}
   #toTop{position:fixed;right:18px;bottom:18px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:17px;line-height:1;cursor:pointer;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
@@ -335,8 +324,8 @@
   <div class="wrap">
     <div>
       <span class="eyebrow">Career strategy for mid-career professionals</span>
-      <h1><span>外資の年収は、</span><span>才能より先に</span><br><span><em>業種とロールと担当地域</em></span><span>で決まります。</span></h1>
-      <p class="lead">インド系SIerでの過酷な8年半から、米系テック企業へ移り13年。シンガポール駐在を経て、現在はAPACのグループマネージャーとして、<strong>「誰を昇進させ、誰にオファーを出すか」を決める席</strong>に座っています。転職エージェントは「受かる会社」を提示しますが、私は評価する側の一次情報をもとに、「あなたが現職でどう勝つか」から逆算するキャリアの型を毎朝書いています。国際コーチ協会認定のポテンシャルコーチとして、個別の伴走も行っています。</p>
+      <h1><span>頑張っているのに、</span><span><em>評価されない</em>。</span><br><span>その理由は、</span><span>評価会議の中にあります。</span></h1>
+      <p class="lead">来年の評価面談で、<strong>上司が先にあなたの名前を出す</strong>。評価する側の席に座る現役マネージャーが、そのための一手を一緒に決めます。</p>
       <div class="actions">
         <a class="btn primary" href="#services">サービスを見る</a>
         <a class="btn ghost" href="https://www.youtube.com/@usagibucho" target="_blank" rel="noopener">
@@ -364,7 +353,7 @@
 
 <div class="band">
   <div class="wrap">
-    <blockquote>来年の評価面談で、<span class="marker">上司が先にあなたの名前を出す</span>。そのために今年やることを、採点する側の視点で決めます。</blockquote>
+    <blockquote>そのために今年やることを、<span class="marker">採点する側の視点</span>で決めます。</blockquote>
     <p>転職エージェントは「辞める」前提でしか動けません。ここでは「辞めずに勝つ」も「売れる形で出る」も、両方を同じ机に置いて決めます。何が起きていて、なぜそうなるのかは無料で全部出します。あなたの場合はどう動くか、その手順と型だけが有料です。</p>
   </div>
 </div>
@@ -759,7 +748,7 @@
   window.onloadTurnstile=()=>{};
   function mountTurnstile(){
     if(!useWorker||!SITE_CONFIG.TURNSTILE_SITEKEY||!window.turnstile)return;
-    forms.forEach(f=>{const slot=f.querySelector('.turnstile');if(slot&&!widgets.has(f)){widgets.set(f,turnstile.render(slot,{sitekey:SITE_CONFIG.TURNSTILE_SITEKEY,theme:'auto',language:'ja'}))}});
+    forms.forEach(f=>{const slot=f.querySelector('.turnstile');if(slot&&!widgets.has(f)){widgets.set(f,turnstile.render(slot,{sitekey:SITE_CONFIG.TURNSTILE_SITEKEY,theme:'light',language:'ja'}))}});
   }
   if(useWorker&&SITE_CONFIG.TURNSTILE_SITEKEY){const t=setInterval(()=>{if(window.turnstile){mountTurnstile();clearInterval(t)}},200)}
   forms.forEach(form=>{
