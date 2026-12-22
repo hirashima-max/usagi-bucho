@@ -88,6 +88,14 @@
   .ctabox h3{font-size:19px;margin-bottom:8px}
   .ctabox .price{font-family:var(--serif);font-size:20px;color:var(--ink);margin:10px 0 16px}
   .ctabox .price small{font-family:var(--sans);font-size:13px;color:var(--muted);margin-left:6px}
+  .signupbox{margin-top:26px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .signupbox h3{font-size:17px;margin-bottom:6px}
+  .signupbox p{font-size:14.5px}
+  .signupbox form{margin-top:14px;display:grid;gap:10px}
+  .signupbox input[type="email"]{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:var(--surface);color:var(--ink)}
+  .signupbox .fstatus{font-size:14px}
+  .signupbox .fstatus.err{color:#b3261e}
+  .signupbox .fstatus.ok{color:var(--accent)}
   .fineprint{margin-top:20px;font-size:13px;color:var(--muted)}
   .resetrow{margin-top:22px;text-align:center}
   .resetrow button{background:none;border:0;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -103,6 +111,14 @@
   gtag('js', new Date());
   gtag('config', 'G-DCC6WB01CL');
 </script>
+<script>
+  // ---- Form backend settings (see worker/README.md; same values as index.html) ----
+  const SITE_CONFIG = {
+    FORM_ENDPOINT: "https://usagi-form.hirashima-bdb.workers.dev",
+    TURNSTILE_SITEKEY: "0x4AAAAAAFTjfYEdrJbxi0_t"
+  };
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -114,7 +130,7 @@
   <span class="eyebrow">Free mini check ・ 無料ミニ診断</span>
   <h1>残るか、動くか。<br>会議でのあなたの扱われ方を読みます</h1>
   <p class="lead">昇進も年収も、あなたがいない部屋で決まります。採点する側の席から見ると、その部屋で問われるのは実績の順番ではなく、3つの条件です。この診断では、その3条件に「引き留めの読み」と「外での年収レンジ」を加えて、あなたの現在地を大まかに読みます。</p>
-  <div class="note"><strong>全6問・約1分です。</strong>答えは直感で選んでください。回答はこのページの中だけで処理され、送信・保存はされません。なお、これは占いではなく、評価会議で実際に見られる条件に照らした大まかな読みです。断定はしません。</div>
+  <div class="note"><strong>全6問・約1分です。</strong>答えは直感で選んでください。回答は送信されません。メール登録は任意で、送られるのは結果の種類だけです。なお、これは占いではなく、評価会議で実際に見られる条件に照らした大まかな読みです。断定はしません。</div>
 </div></header>
 
 <main>
@@ -208,12 +224,25 @@
     <div id="band-body"></div>
     <div class="vars" id="vars"></div>
     <div class="extra" id="extra" hidden></div>
+    <div class="signupbox" id="signupbox" hidden>
+      <h3>詳細解説と、3変数チェックシートをメールで受け取る</h3>
+      <p>この読みの詳細解説と、年収の現在地を測る「3変数チェックシート」をお送りします。登録した方には、診断後の案内を5通だけお送りします（登録直後／2日後／4日後／6日後／7日後）。登録は任意です。</p>
+      <form id="diag-signup" novalidate>
+        <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="メールアドレス">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <input type="hidden" name="form" value="diagnosis">
+        <div class="turnstile"></div>
+        <button class="btn primary" type="submit">詳細解説とチェックシートを受け取る</button>
+        <p class="fineprint">送られるのは、メールアドレスと診断結果の種類（バンド）だけです。回答そのものは送信されません。メールアドレスは配信以外に使いません。解除はいつでもできます。</p>
+        <p class="fstatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
     <div class="ctabox">
       <h3>正確な読みは、個別査定で</h3>
       <p id="cta-lead"></p>
-      <div class="price">¥5,000<small>／1回・文書でお渡し・匿名のままご利用いただけます</small></div>
+      <div class="price">¥5,000<small>／1回・レターでお渡し（7日以内・面談なし・月5件上限）</small></div>
       <a class="btn primary" href="https://note.com/cerebro1977/n/nb95816a5ae26" target="_blank" rel="noopener">個別査定を申し込む（note）</a>
-      <p class="fineprint">個別査定「残るか、動くか。オファーのレンジを決める側が、あなたの1通を書きます」は、noteでお申し込みいただけます。</p>
+      <p class="fineprint">完全匿名（本名・会社名・部署名は不要）で受けられます。コーチングへ進む場合、査定料¥5,000は全額充当されます。お申し込みはnoteから。</p>
     </div>
     <p class="fineprint">この診断は、あなたの回答をもとにした大まかな読みです。「必ず昇進する」「必ず上がる」といった断定はしません。正確な判定には、あなたの経歴と現職の条件を照合する必要があります。それが個別査定の役割です。</p>
     <div class="resetrow"><button type="button" id="reset">もう一度診断する</button></div>
@@ -268,13 +297,13 @@
   const BANDS={
     stay:{title:'残る側の材料が、揃っています',
       body:'<p>3つの条件の読みでは、あなたは「現場に残す」「推す人がいない」側にはいません。次の一手は、来期の条件を次の1on1で言葉にしてもらうことです。</p><p>ただし、残る判断の物差しは社内だけではありません。外であなたのレンジがどう読まれるかは、社内の条件とは別の帳簿で決まります。残るにせよ、その読みを持っているかどうかで交渉の形が変わります。</p>',
-      cta:'残る前提でも、外の物差しは一度測っておく価値があります。個別査定では、あなたの経歴と現職の条件をもとに、残る場合と動く場合の両方の年収レンジを、オファーのレンジを決める側の視点で文書にしてお渡しします。'},
+      cta:'残る前提でも、外の物差しは一度測っておく価値があります。個別査定では、あなたの経歴と現職の条件をもとに、残る場合と動く場合の両方の年収レンジを、約15分の質問票から読み解いた、3軸レーダー付きの1通でお渡しします。'},
     move:{title:'動く側のシグナルが、強く出ています',
       body:'<p>残る側の条件に欠けがあるうえに、年収の動き方にもサインが出ています。動くかどうかを決める前に要るのは、気合ではなく読みです。</p><p>あなたの年収レンジは、あなたがいない部屋で、業種とロールと担当地域から決まります。その読みを先に持っているかどうかで、エージェントとの会話も、現職への返事の仕方も変わります。</p>',
-      cta:'個別査定では、あなたの経歴と現職の条件をもとに、動く場合の年収レンジと、残る場合に最低限必要な条件を、オファーのレンジを決める側が文書で読みます。動くと決める前の、材料の照合です。'},
+      cta:'個別査定では、あなたの経歴と現職の条件をもとに、動く場合の年収レンジと、残る場合に最低限必要な条件を、約15分の質問票から読み解いた、3軸レーダー付きの1通でお渡しします。動くと決める前の、材料の照合です。'},
     gap:{title:'決める材料が、まだ足りません',
       body:'<p>残るとも動くとも、今の材料では決めないほうがいい状態です。能力の問題ではありません。</p><p>会議であなたの名前がどう扱われるかという社内の読みと、外でいくらのレンジに置かれるかという社外の読み。その2つが揃っていないだけです。先に揃えるべきは、欠けている条件のほうです。</p>',
-      cta:'足りない材料のうち、外のレンジの読みは第三者の照合が早道です。個別査定では、あなたの経歴と現職の条件をもとに、残る場合と動く場合の両方のレンジを文書でお渡しします。'}
+      cta:'足りない材料のうち、外のレンジの読みは第三者の照合が早道です。個別査定では、あなたの経歴と現職の条件をもとに、残る場合と動く場合の両方のレンジを、約15分の質問票から読み解いた、3軸レーダー付きの1通でお渡しします。'}
   };
 
   function compute(a){
@@ -287,10 +316,12 @@
     return {stay,move,band};
   }
 
+  let currentBand=null;
   showBtn.addEventListener('click',()=>{
     const a=answers();
     if(NAMES.some(n=>a[n]===null))return;
     const r=compute(a);
+    currentBand=r.band;
     const b=BANDS[r.band];
     document.getElementById('band-title').textContent=b.title;
     document.getElementById('band-body').innerHTML=b.body;
@@ -314,14 +345,53 @@
     if(a.rs===2)notes.push('<p><strong>辞める理由について。</strong>お金で解ける問題と、お金で黙るだけの問題は別です。理由の大半が後者なら、金額が上がっても問題は残ります。</p>');
     if(notes.length){extra.innerHTML=notes.join('');extra.hidden=false}else{extra.hidden=true;extra.innerHTML=''}
     resultSec.classList.add('show');
+    if(window.gtag)gtag('event','diagnosis_complete',{band:r.band});
+    document.getElementById('signupbox').hidden=false;
     resultSec.scrollIntoView({behavior:'smooth',block:'start'});
   });
 
   document.getElementById('reset').addEventListener('click',()=>{
     form.reset();
+    currentBand=null;
+    document.getElementById('signupbox').hidden=true;
     resultSec.classList.remove('show');
     refresh();
     document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+  });
+</script>
+<script>
+  // ---- Diagnosis follow-up signup (soft gate) ----
+  // Sends ONLY the email address and the result band to the Worker.
+  // The answers themselves never leave this page.
+  const signupForm=document.getElementById('diag-signup');
+  let signupWidget=null;
+  function mountSignupTurnstile(){
+    if(!window.turnstile||signupWidget!==null)return;
+    const slot=signupForm.querySelector('.turnstile');
+    if(slot)signupWidget=turnstile.render(slot,{sitekey:SITE_CONFIG.TURNSTILE_SITEKEY,theme:'light',language:'ja'});
+  }
+  const tsTimer=setInterval(()=>{if(window.turnstile){mountSignupTurnstile();clearInterval(tsTimer)}},200);
+  signupForm.addEventListener('submit',async(e)=>{
+    e.preventDefault();
+    const status=signupForm.querySelector('.fstatus');
+    if(!signupForm.checkValidity()){signupForm.reportValidity();return}
+    if(!currentBand){status.className='fstatus err';status.textContent='先に診断結果を表示してください。';return}
+    const fd=new FormData(signupForm);
+    fd.set('band',currentBand);
+    if(!fd.get('cf-turnstile-response')){status.className='fstatus err';status.textContent='スパム対策の確認が終わるまで少しお待ちください。';return}
+    const btn=signupForm.querySelector('button');btn.disabled=true;status.className='fstatus';status.textContent='送信しています…';
+    try{
+      const r=await fetch(SITE_CONFIG.FORM_ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}});
+      const data=await r.json().catch(()=>({}));
+      if(!r.ok||!data.ok)throw new Error(data.error||'bad');
+      if(window.gtag)gtag('event','email_signup',{band:currentBand});
+      signupForm.querySelectorAll('input,button').forEach(el=>{el.disabled=true});
+      status.className='fstatus ok';status.textContent='登録しました。詳細解説とチェックシートをメールでお送りします。';
+    }catch(_){
+      status.className='fstatus err';status.textContent='送信できませんでした。時間をおいてもう一度お試しください。';
+      if(signupWidget!==null&&window.turnstile)turnstile.reset(signupWidget);
+      btn.disabled=false;
+    }
   });
 </script>
 </body>
