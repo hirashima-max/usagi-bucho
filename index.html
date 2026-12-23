@@ -230,8 +230,8 @@
   .contact .btn.ghost:hover{background:var(--ink);color:var(--bg)}
   .contact .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
   .contact ol{display:grid;gap:14px;counter-reset:s}
-  .contact ol li{display:flex;gap:14px;align-items:flex-start;font-size:14.5px;color:var(--ink-2)}
-  .contact ol li::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-family:var(--serif);font-size:13px;flex:none}
+  .contact ol li{position:relative;padding-left:42px;font-size:14.5px;color:var(--ink-2);line-height:1.85}
+  .contact ol li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-family:var(--serif);font-size:13px}
   @media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
 
   .contact .privacy{margin-top:22px;font-size:13.5px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink-2)}
@@ -687,28 +687,29 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Writing</span>
-      <h2 id="articles-title">読まれている記事</h2>
-      <p id="articles-sub">すべてnoteで無料公開しています。</p>
+      <h2 id="articles-title">最新の記事</h2>
+      <p id="articles-sub">noteで公開した最新の3本です。</p>
     </div>
-    <div class="articles" id="articles-list">
-      <a class="art reveal" href="https://note.com/cerebro1977/n/nad8b07036656" target="_blank" rel="noopener">
-        <span class="kind">年収</span>
-        <h3>外資に行けば年収は上がるのか</h3>
-        <p>「外資＝高年収」の前に、業種・ロール・担当地域の3つで決まる構造を一次データで分解します。</p>
+    <div class="articles" id="articles-list" data-latest="2026-12-22">
+      <a class="art reveal" href="https://note.com/cerebro1977/n/nfb92c87b8dc7" target="_blank" rel="noopener">
+        <span class="kind">2026.12.22</span>
+        <h3>「大したこと、してないんです」と書く人へ。自己評価は、まだ会っていない次の上司へのメモです</h3>
+        <p>自己評価は、今の上司への報告ではありません。まだ会っていない次の上司に向けたメモです。</p>
         <span class="more">noteで読む →</span>
       </a>
-      <a class="art reveal" href="https://note.com/cerebro1977/n/n69f2e3fb7fab" target="_blank" rel="noopener">
-        <span class="kind">マネジメント実話</span>
-        <h3>エースの暴言は、仕組みの悲鳴だった</h3>
-        <p>個人の性格の問題に見えたものが、実は組織の設計の問題だった話。</p>
+      <a class="art reveal" href="https://note.com/cerebro1977/n/n3622e51aed5a" target="_blank" rel="noopener">
+        <span class="kind">2026.12.20</span>
+        <h3>数字は穏やかでも、切る会社は切る ― 重なった仕事から消えていく（外資キャリア週報 #13）</h3>
+        <p>年末の評価が固まってくるこの時期、「自分の評価はどう見られているんだろう」と、ふと不安になることはありませんか。</p>
         <span class="more">noteで読む →</span>
       </a>
-      <a class="art reveal" href="https://note.com/cerebro1977/n/n5e6d4f6551ce" target="_blank" rel="noopener">
-        <span class="kind">マネジメント実話</span>
-        <h3>「営業は楽をしている」と言った部下に</h3>
-        <p>部門をまたいだ不満にマネージャーとしてどう向き合ったか。実際のやり取りから。</p>
+      <a class="art reveal" href="https://note.com/cerebro1977/n/ne9313d5045b5" target="_blank" rel="noopener">
+        <span class="kind">2026.12.18</span>
+        <h3>管理職になったら自分の時間がなくなる。その怖さがあっても、私が管理職を目指した理由</h3>
+        <p>「管理職になりたい」と言うと、野心家に見られる気がする。そんな遠慮があるかもしれません。</p>
         <span class="more">noteで読む →</span>
       </a>
+    
     </div>
   </div>
 </section>
@@ -867,9 +868,16 @@
 (function(){
   var list = document.getElementById('articles-list');
   if(!list) return;
-  var url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://note.com/cerebro1977/rss');
+  var dayKey = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  var url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://note.com/cerebro1977/rss?v=' + dayKey);
   fetch(url).then(function(r){ return r.json(); }).then(function(data){
     if(!data || data.status !== 'ok' || !data.items || !data.items.length) return;
+    // 古いキャッシュが返ってきた場合は静的カード（data-latest基準）より新しくないので差し替えない
+    var base = list.getAttribute('data-latest');
+    if(base){
+      var newest = new Date((data.items[0].pubDate || '').replace(' ', 'T'));
+      if(!isNaN(newest) && newest < new Date(base + 'T00:00:00')) return;
+    }
     var items = data.items.slice(0, 3);
     var frag = document.createDocumentFragment();
     items.forEach(function(it){
