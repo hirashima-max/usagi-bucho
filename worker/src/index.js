@@ -3,12 +3,19 @@
  * verifies a Cloudflare Turnstile token, then emails via Resend.
  *
  * Accepts multipart/form-data or JSON with:
- *   form:  "contact" | "newsletter"
+ *   form:  "contact" | "newsletter" | "diagnosis"
  *   name, email, message, interest (contact)
  *   name, email (newsletter)
+ *   email, band (diagnosis — post-diagnostic sequence signup;
+ *     band is "stay" | "move" | "gap". The diagnosis answers themselves
+ *     are never sent by the page and never stored here.)
  *   cf-turnstile-response  (Turnstile token)
  *   _honey                 (honeypot, must be empty)
+ *
+ * Also serves GET /u?t=<token> — unsubscribe for the diagnosis sequence.
  */
+
+import { SEQUENCE_DAYS, renderEmail } from "./sequence.js";
 
 const json = (body, status = 200, extra = {}) =>
   new Response(JSON.stringify(body), {
@@ -50,20 +57,80 @@ async function verifyTurnstile(token, ip, secret) {
   return await r.json();
 }
 
-async function sendMail(env, { to, subject, html, replyTo }) {
+async function sendMail(env, { to, subject, html, replyTo, scheduledAt }) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
-    body: JSON.stringify({ from: env.FROM_EMAIL, to: [to], subject, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
+    body: JSON.stringify({
+      from: env.FROM_EMAIL,
+      to: [to],
+      subject,
+      html,
+      ...(replyTo ? { reply_to: replyTo } : {}),
+      // Resend accepts scheduled_at up to 30 days ahead (ISO 8601).
+      ...(scheduledAt ? { scheduled_at: scheduledAt } : {}),
+    }),
   });
   if (!r.ok) throw new Error(`Resend ${r.status}: ${await r.text()}`);
   return await r.json();
 }
 
+async function cancelScheduled(env, id) {
+  try {
+    await fetch(`https://api.resend.com/emails/${id}/cancel`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}` },
+    });
+  } catch {
+    // Already sent or already cancelled — nothing to do.
+  }
+}
+
 const isEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || ""));
+
+const SIGNUP_KEY = (email) => "signup:" + email.toLowerCase();
+
+async function loadSignup(env, email) {
+  if (!env.SIGNUPS) return null;
+  const raw = await env.SIGNUPS.get(SIGNUP_KEY(email));
+  return raw ? JSON.parse(raw) : null;
+}
+
+async function saveSignup(env, rec) {
+  if (!env.SIGNUPS) return;
+  await env.SIGNUPS.put(SIGNUP_KEY(rec.email), JSON.stringify(rec));
+  await env.SIGNUPS.put("token:" + rec.token, rec.email.toLowerCase());
+}
+
+async function unsubscribe(env, token) {
+  if (!env.SIGNUPS || !token) return false;
+  const email = await env.SIGNUPS.get("token:" + token);
+  if (!email) return false;
+  const rec = await loadSignup(env, email);
+  if (!rec) return false;
+  rec.unsubscribed = true;
+  for (const id of rec.emailIds || []) await cancelScheduled(env, id);
+  rec.emailIds = [];
+  await saveSignup(env, rec);
+  return true;
+}
 
 export default {
   async fetch(request, env) {
+    const reqUrl = new URL(request.url);
+
+    // Unsubscribe link from sequence emails (no Origin header — plain GET).
+    if (request.method === "GET" && reqUrl.pathname === "/u") {
+      const done = await unsubscribe(env, reqUrl.searchParams.get("t") || "");
+      const msg = done
+        ? "配信を停止しました。ありがとうございました。"
+        : "リンクが確認できませんでした。お手数ですが、このメールへの返信でお知らせください。";
+      return new Response(
+        `<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><title>配信停止｜うさぎ部長</title></head><body style="font-family:sans-serif;line-height:1.9;padding:40px 20px"><p>${msg}</p><p><a href="https://usagibucho.com/">うさぎ部長トップへ</a></p></body></html>`,
+        { status: 200, headers: { "content-type": "text/html; charset=utf-8" } }
+      );
+    }
+
     const origin = request.headers.get("origin") || "";
     const c = cors(origin, env);
 
@@ -77,10 +144,12 @@ export default {
     // Honeypot: bots fill hidden fields
     if (d._honey) return json({ ok: true }, 200, c.headers);
 
-    const form = d.form === "newsletter" ? "newsletter" : "contact";
-    const name = String(d.name || "").trim().slice(0, 100);
+    const form = d.form === "newsletter" ? "newsletter" : d.form === "diagnosis" ? "diagnosis" : "contact";
     const email = String(d.email || "").trim().slice(0, 200);
-    if (!name || !isEmail(email)) return json({ ok: false, error: "invalid" }, 400, c.headers);
+    // The diagnosis signup intentionally has no name field: the page sends
+    // only the email address and the result band.
+    const name = form === "diagnosis" ? "" : String(d.name || "").trim().slice(0, 100);
+    if (!isEmail(email) || (form !== "diagnosis" && !name)) return json({ ok: false, error: "invalid" }, 400, c.headers);
 
     const ip = request.headers.get("cf-connecting-ip");
     const ts = await verifyTurnstile(d["cf-turnstile-response"], ip, env.TURNSTILE_SECRET);
@@ -91,6 +160,62 @@ export default {
     const when = new Date().toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" });
 
     try {
+      if (form === "diagnosis") {
+        const band = ["stay", "move", "gap"].includes(d.band) ? d.band : null;
+        if (!band) return json({ ok: false, error: "invalid" }, 400, c.headers);
+
+        // Re-signup replaces the old record: cancel anything still pending.
+        const prev = await loadSignup(env, email);
+        if (prev && !prev.unsubscribed) {
+          for (const id of prev.emailIds || []) await cancelScheduled(env, id);
+        }
+
+        const rec = {
+          email,
+          band,
+          ts: Date.now(),
+          token: crypto.randomUUID(),
+          unsubscribed: false,
+          emailIds: [],
+        };
+        await saveSignup(env, rec);
+
+        await sendMail(env, {
+          to: env.OWNER_EMAIL,
+          subject: `【うさぎ部長サイト】診断後メール登録: ${band}`,
+          replyTo: email,
+          html: `<h2>診断後メール登録</h2>
+<table cellpadding="6" style="border-collapse:collapse;font-family:sans-serif">
+<tr><td><b>メール</b></td><td>${esc(email)}</td></tr>
+<tr><td><b>バンド</b></td><td>${esc(band)}</td></tr>
+<tr><td><b>日時</b></td><td>${esc(when)}</td></tr>
+<tr><td><b>IP</b></td><td>${esc(ip)}</td></tr>
+</table>`,
+        });
+
+        // Schedule the 5-email sequence only once sending to subscribers is
+        // actually possible (verified domain in FROM_EMAIL). Until then the
+        // signup is stored and the owner is notified, but nothing is sent to
+        // the subscriber — see SEQUENCE_ENABLED in wrangler.toml.
+        if (env.SEQUENCE_ENABLED === "true") {
+          const unsubUrl = `${env.WORKER_BASE_URL || ""}/u?t=${rec.token}`;
+          for (const step of SEQUENCE_DAYS) {
+            const msg = renderEmail(step, { band, unsubUrl });
+            const scheduledAt =
+              step.day === 0 ? null : new Date(rec.ts + step.day * 86400000).toISOString();
+            const res = await sendMail(env, {
+              to: email,
+              subject: msg.subject,
+              html: msg.html,
+              ...(scheduledAt ? { scheduledAt } : {}),
+            });
+            if (res && res.id) rec.emailIds.push(res.id);
+          }
+          await saveSignup(env, rec);
+        }
+        return json({ ok: true }, 200, c.headers);
+      }
+
       if (form === "newsletter") {
         await sendMail(env, {
           to: env.OWNER_EMAIL,

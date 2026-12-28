@@ -4,7 +4,10 @@ compatibility_date = "2026-10-01"
 
 [vars]
 # Comma-separated list of origins allowed to post to this Worker
-ALLOWED_ORIGINS = "https://hirashima-max.github.io"
+# NOTE: usagibucho.com was missing here — posts from the live custom domain
+# would be rejected with 403 "origin". Added 2026-12-22 (prepared, not yet
+# redeployed; also verify the deployed Worker's variables match this file).
+ALLOWED_ORIGINS = "https://usagibucho.com,https://hirashima-max.github.io"
 # Where submissions are delivered
 OWNER_EMAIL = "hirashima@gmail.com"  # temporary: Resend test sender only delivers to the account owner. Switch back to capocerebro@gmail.com after usagibucho.com is verified in Resend
 # Sender. "onboarding@resend.dev" works without a verified domain but can
@@ -16,6 +19,24 @@ FROM_EMAIL = "onboarding@resend.dev"
 SEND_WELCOME = "false"
 # Absolute URL of the gift page
 GIFT_URL = "https://hirashima-max.github.io/usagi-bucho/gift/reading-list/"
+
+# --- Post-diagnostic email sequence (prepared 2026-12-22, NOT live yet) ---
+# Set to "true" only after ALL of the following are done:
+#   1. usagibucho.com is verified in Resend and FROM_EMAIL uses that domain
+#   2. the SIGNUPS KV namespace below exists and is uncommented
+#   3. the Day 4 copy in src/sequence.js has Hide's real scores in place
+# While "false", diagnosis signups are stored and forwarded to the owner,
+# but no sequence mail is sent to subscribers.
+SEQUENCE_ENABLED = "false"
+# Public base URL of this Worker (used for unsubscribe links in sequence mail)
+WORKER_BASE_URL = "https://usagi-form.hirashima-bdb.workers.dev"
+
+# KV namespace holding diagnosis signups (email + band + timestamp + state).
+# Create it once with:  npx wrangler kv namespace create SIGNUPS
+# then paste the printed id below and uncomment before deploying.
+# [[kv_namespaces]]
+# binding = "SIGNUPS"
+# id = "<paste the id printed by the command above>"
 
 # Secrets (set with `wrangler secret put <NAME>`), never written here:
 #   RESEND_API_KEY     — from https://resend.com/api-keys
