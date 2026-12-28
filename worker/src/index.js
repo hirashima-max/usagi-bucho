@@ -180,16 +180,22 @@ export default {
         };
         await saveSignup(env, rec);
 
+        const BAND_LABELS = {
+          stay: "残る側の材料が、揃っています",
+          move: "動く側のシグナルが、強く出ています",
+          gap: "決める材料が、まだ足りません",
+        };
+        const bandLabel = BAND_LABELS[band];
+
         await sendMail(env, {
           to: env.OWNER_EMAIL,
-          subject: `【うさぎ部長サイト】診断後メール登録: ${band}`,
+          subject: `【うさぎ部長サイト】診断後メール登録：${bandLabel}`,
           replyTo: email,
           html: `<h2>診断後メール登録</h2>
 <table cellpadding="6" style="border-collapse:collapse;font-family:sans-serif">
 <tr><td><b>メール</b></td><td>${esc(email)}</td></tr>
-<tr><td><b>バンド</b></td><td>${esc(band)}</td></tr>
+<tr><td><b>診断結果</b></td><td>${esc(bandLabel)}</td></tr>
 <tr><td><b>日時</b></td><td>${esc(when)}</td></tr>
-<tr><td><b>IP</b></td><td>${esc(ip)}</td></tr>
 </table>`,
         });
 
