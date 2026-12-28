@@ -577,7 +577,8 @@
           <li>コーチングへ進む場合、査定料¥5,000は全額充当します</li>
         </ul>
         <p style="font-size:12.5px;color:var(--muted);line-height:1.7">個別の回答とお手紙の内容は、ご本人以外には一切公開しません。ただし、個人や所属が特定できない形に集計した傾向（例：「回答者の多くで◯◯軸が低い」）は、記事のテーマ選定や統計として使う場合があります。個別のエピソードをそのまま引用することはありません。</p>
-        <a class="btn primary" href="https://note.com/cerebro1977/n/nb95816a5ae26" target="_blank" rel="noopener">noteで申し込む</a>
+        <a class="btn primary js-assessment-cta" href="https://note.com/cerebro1977/n/nb95816a5ae26" target="_blank" rel="noopener">noteで申し込む</a>
+        <p style="font-size:13.5px;margin-top:12px"><a href="assessment.html" style="color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px">詳しい案内はこちら</a></p>
       </article>
       <article class="card reveal">
         <span class="tag">個別</span>
@@ -910,6 +911,20 @@
     if(sub) sub.textContent = 'noteで公開した最新の3本です（RSSで自動更新）。';
   }).catch(function(){ /* 静的カードをそのまま表示 */ });
 })();
+</script>
+<script>
+  // ---- Shared site config: single source for CTA / contact destinations ----
+  window.USAGI_CONFIG = { ASSESSMENT_CTA_URL: "https://note.com/cerebro1977/n/nb95816a5ae26", CONTACT_URL: "index.html#contact" };
+  // Apply the shared config: swap CTA destinations from one place.
+  (function(){
+    var cfg = window.USAGI_CONFIG || {};
+    if(cfg.ASSESSMENT_CTA_URL){
+      document.querySelectorAll('.js-assessment-cta').forEach(function(a){ a.href = cfg.ASSESSMENT_CTA_URL; });
+    }
+    if(cfg.CONTACT_URL){
+      document.querySelectorAll('.js-contact-link').forEach(function(a){ a.href = cfg.CONTACT_URL; });
+    }
+  })();
 </script>
 </body>
 </html>
