@@ -15,6 +15,9 @@
  * wording removed (no interview; letter within 7 days), GUIDE_URL set.
  * ARTICLE_DAY2_URL still empty and its link line removed from Day 2 until
  * the "box ceiling" article is published; restore the line with its URL then.
+ *
+ * Deploys run through Cloudflare Workers Builds (GitHub integration) since
+ * 2027-01-02 — pushing to main is the deploy.
  */
 
 export const LINKS = {
